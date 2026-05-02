@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neha Halder — Frontend Developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --sage: #7a9e7e;
+            --sage-light: #b8d4bb;
+            --sage-pale: #f0f5f0;
+            --cream: #faf7f2;
+            --espresso: #2c1a0e;
+            --warm-gray: #6b5d52;
+            --accent: #c4843a;
+            --accent-pale: #fdf0e0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--espresso);
+            overflow-x: hidden;
+        }
+
+        /* ── Nav ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(122, 158, 126, 0.18);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--espresso);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            color: var(--warm-gray);
+            text-decoration: none;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 0 2.5rem;
+            gap: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            right: -80px;
+            top: -80px;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: var(--sage-pale);
+            z-index: 0;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent-pale);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(196, 132, 58, 0.25);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            line-height: 1.1;
+            color: var(--espresso);
+            margin-bottom: 0.4rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--sage);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--warm-gray);
+            line-height: 1.7;
+            margin: 1.2rem 0 2rem;
+            max-width: 420px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.8rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--espresso);
+            color: var(--cream);
+            border: 1.5px solid var(--espresso);
+        }
+
+        .btn-primary:hover {
+            background: var(--sage);
+            border-color: var(--sage);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--espresso);
+            border: 1.5px solid rgba(44, 26, 14, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        .hero-visual {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(44, 26, 14, 0.08);
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            position: relative;
+        }
+
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            right: -16px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--sage-light);
+            border-radius: 24px;
+            z-index: -1;
+        }
+
+.avatar-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--sage-light), var(--sage));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 10px 25px rgba(122, 158, 126, 0.25);
+}
+
+.avatar-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; 
+}
+
+/* Hover effect */
+.avatar-ring:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(122, 158, 126, 0.35);
+}
+
+        .hero-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--espresso);
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-card p {
+            font-size: 0.85rem;
+            color: var(--warm-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-skills-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .pill {
+            background: var(--sage-pale);
+            color: var(--sage);
+            border: 1px solid rgba(122, 158, 126, 0.3);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        /* ── Section base ── */
+        section {
+            padding: 5rem 2.5rem;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            max-width: 60px;
+            height: 1px;
+            background: var(--accent);
+            opacity: 0.4;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            color: var(--espresso);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        /* ── About ── */
+        .about {
+            background: white;
+        }
+
+        .about-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--warm-gray);
+            line-height: 1.8;
+            font-size: 0.97rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-facts {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .fact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            background: var(--cream);
+            border-radius: 14px;
+            border: 1px solid rgba(122, 158, 126, 0.15);
+        }
+
+        .fact-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--sage-pale);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .fact-label {
+            font-size: 0.75rem;
+            color: var(--warm-gray);
+            margin-bottom: 0.1rem;
+        }
+
+        .fact-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--espresso);
+        }
+
+        /* ── Skills ── */
+        .skills {
+            background: var(--cream);
+        }
+
+        .skills-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid rgba(122, 158, 126, 0.15);
+        }
+
+        .skill-card-title {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-name {
+            font-size: 0.9rem;
+            color: var(--espresso);
+        }
+
+        .skill-bar-wrap {
+            width: 100px;
+            height: 5px;
+            background: var(--sage-pale);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .skill-bar {
+            height: 100%;
+            background: var(--sage);
+            border-radius: 100px;
+            transform-origin: left;
+            animation: growBar 1s ease forwards;
+        }
+
+        @keyframes growBar {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* ── Projects ── */
+        .projects {
+            background: white;
+        }
+
+        .projects-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            margin-top: 2.5rem;
+            background: var(--cream);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(122, 158, 126, 0.2);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .project-preview {
+            background: linear-gradient(135deg, #7a9e7e22, #7a9e7e44);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 260px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-preview-inner {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            width: 180px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+        }
+
+        .browser-bar {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 0.8rem;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #ff6058;
+        }
+
+        .dot-y {
+            background: #ffbe2e;
+        }
+
+        .dot-g {
+            background: #28c840;
+        }
+
+        .browser-line {
+            height: 5px;
+            border-radius: 3px;
+            background: var(--sage-pale);
+            margin-bottom: 5px;
+        }
+
+        .browser-line-accent {
+            height: 5px;
+            border-radius: 3px;
+            background: var(--sage-light);
+            margin-bottom: 5px;
+            width: 55%;
+        }
+
+        .project-info {
+            padding: 2.5rem;
+        }
+
+        .project-date {
+            font-size: 0.75rem;
+            color: var(--warm-gray);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--espresso);
+            margin-bottom: 0.8rem;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--warm-gray);
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tag {
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 0.28rem 0.75rem;
+            border-radius: 100px;
+            background: var(--sage-pale);
+            color: var(--sage);
+            border: 1px solid rgba(122, 158, 126, 0.3);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .project-link:hover {
+            border-color: var(--accent);
+        }
+
+        /* ── Certs ── */
+        .certs {
+            background: var(--sage-pale);
+        }
+
+        .certs-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+        }
+
+        .cert-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.3rem 1.5rem;
+            border-left: 4px solid var(--sage);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .cert-issuer {
+            font-size: 0.72rem;
+            color: var(--warm-gray);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-name {
+            font-weight: 500;
+            color: var(--espresso);
+            font-size: 0.92rem;
+            line-height: 1.4;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-date {
+            font-size: 0.75rem;
+            color: var(--sage);
+        }
+
+        /* ── Contact ── */
+        .contact {
+            background: var(--espresso);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .contact .section-label {
+            color: var(--sage-light);
+            justify-content: center;
+        }
+
+        .contact .section-label::after {
+            background: var(--sage-light);
+        }
+
+        .contact .section-title {
+            color: var(--cream);
+        }
+
+        .contact-sub {
+            color: rgba(250, 247, 242, 0.6);
+            margin: 0.8rem 0 2.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.88rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.2s;
+        }
+
+        .contact-link:hover {
+            background: var(--sage);
+            border-color: var(--sage);
+        }
+
+        .contact-foot {
+            margin-top: 3rem;
+            font-size: 0.78rem;
+            color: rgba(250, 247, 242, 0.3);
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 6rem;
+                min-height: auto;
+                padding-bottom: 4rem;
+            }
+
+            .hero::before {
+                display: none;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .project-preview {
+                min-height: 180px;
+            }
+
+            nav {
+                padding: 1rem 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <a class="nav-logo" href="#">Neha Halder</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certs">Certs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+        <div class="hero-text">
+            <span class="hero-tag">✦ Open to Opportunities</span>
+            <h1>Frontend<br /><em>Developer</em><br />&amp; Creator</h1>
+            <p class="hero-sub">I'm Neha — a fresher developer from West Bengal who builds responsive, user-friendly web
+                experiences. I love turning ideas into clean, accessible interfaces.</p>
+            <div class="hero-cta">
+                <a class="btn btn-primary" href="#projects">View My Work</a>
+                <a class="btn btn-outline" href="#contact">Say Hello</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+<div class="avatar-ring">
+    <img src="your-photo.jpg" alt="Neha Halder">
+</div>                <h3>Neha Halder</h3>
+                <p>Frontend Developer · BCA Student</p>
+                <div class="hero-skills-pills">
+                    <span class="pill">HTML</span>
+                    <span class="pill">CSS</span>
+                    <span class="pill">JavaScript</span>
+                    <span class="pill">Git</span>
+                    <span class="pill">Python</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-text">
+                <div class="section-label">About Me</div>
+                <h2 class="section-title">A developer who<br /><em
+                        style="font-family:'Playfair Display',serif; font-style:italic; color:var(--sage);">loves to
+                        build</em></h2>
+                <p style="margin-top:1.2rem;">I'm currently pursuing my BCA at MAKAUT, Haringhata — and spending every
+                    spare moment learning frontend development. I started building with HTML and CSS, then added
+                    JavaScript, and I haven't stopped since.</p>
+                <p>I created my first real project — a café website — completely on my own, then kept refining it. That
+                    hands-on approach is how I learn: build first, improve constantly.</p>
+                <p>I speak English, Bengali, and Hindi, and I'm always eager to collaborate, communicate, and grow as
+                    part of a team.</p>
+            </div>
+            <div class="about-facts">
+                <div class="fact-row">
+                    <div class="fact-icon">📍</div>
+                    <div>
+                        <div class="fact-label">Location</div>
+                        <div class="fact-value">Haringhata, Nadia, West Bengal</div>
+                    </div>
+                </div>
+                <div class="fact-row">
+                    <div class="fact-icon">🎓</div>
+                    <div>
+                        <div class="fact-label">Education</div>
+                        <div class="fact-value">BCA — MAKAUT (2023–Present)</div>
+                    </div>
+                </div>
+                <div class="fact-row">
+                    <div class="fact-icon">📞</div>
+                    <div>
+                        <div class="fact-label">Phone</div>
+                        <div class="fact-value">+91 6295528303</div>
+                    </div>
+                </div>
+                <div class="fact-row">
+                    <div class="fact-icon">🌐</div>
+                    <div>
+                        <div class="fact-label">Languages</div>
+                        <div class="fact-value">Bengali · Hindi · English</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills" id="skills">
+        <div class="skills-inner">
+            <div class="section-label">Skills</div>
+            <h2 class="section-title">What I work with</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-card-title">Technical</div>
+                    <div class="skill-item"><span class="skill-name">HTML</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item"><span class="skill-name">CSS</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:82%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item"><span class="skill-name">JavaScript</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:65%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item"><span class="skill-name">Python</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:40%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item"><span class="skill-name">C</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:35%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-card-title">Tools</div>
+                    <div class="skill-item"><span class="skill-name">Git &amp; GitHub</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item"><span class="skill-name">VS Code</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item"><span class="skill-name">Responsive Design</span>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" style="width:75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-card-title">Soft Skills</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+                        <span class="pill">Communication</span>
+                        <span class="pill">Teamwork</span>
+                        <span class="pill">Problem Solving</span>
+                        <span class="pill">Self Learning</span>
+                        <span class="pill">Attention to Detail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects" id="projects">
+        <div class="projects-inner">
+            <div class="section-label">Projects</div>
+            <h2 class="section-title">Things I've built</h2>
+            <div class="project-card">
+                <div class="project-preview">
+                    <div class="project-preview-inner">
+                        <div class="browser-bar">
+                            <div class="dot dot-r"></div>
+                            <div class="dot dot-y"></div>
+                            <div class="dot dot-g"></div>
+                        </div>
+                        <div style="font-size:0.55rem; color:var(--sage); font-weight:600; margin-bottom:8px;">☕ My
+                            Heart Cafe</div>
+                        <div class="browser-line" style="width:100%"></div>
+                        <div class="browser-line-accent"></div>
+                        <div class="browser-line" style="width:90%"></div>
+                        <div class="browser-line" style="width:60%"></div>
+                        <div style="display:flex; gap:4px; margin-top:8px;">
+                            <div style="height:28px; background:var(--sage-pale); border-radius:4px; flex:1;"></div>
+                            <div style="height:28px; background:var(--accent-pale); border-radius:4px; flex:1;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-date">Feb 2026 – Mar 2026</div>
+                    <div class="project-name">My Heart Cafe ☕</div>
+                    <p class="project-desc">A fully responsive café website featuring a menu, gallery, and contact
+                        section. Built with clean UI design and a mobile-first layout that gives visitors a warm,
+                        inviting experience across all devices.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">HTML</span>
+                        <span class="project-tag">CSS</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Responsive</span>
+                        <span class="project-tag">UI Design</span>
+                    </div>
+                    <a class="project-link" href="https://nehah-dev.github.io/cafe-website/" target="_blank">View
+                        →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certs -->
+    <section class="certs" id="certs">
+        <div class="certs-inner">
+            <div class="section-label">Certifications</div>
+            <h2 class="section-title">Learning milestones</h2>
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <div class="cert-issuer">Anthropic</div>
+                    <div class="cert-name">Claude Code in Action</div>
+                    <div class="cert-date">March 2026</div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-issuer">Tata</div>
+                    <div class="cert-name">Technology Job Simulation</div>
+                    <div class="cert-date">August 2025</div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-issuer">Deloitte Australia</div>
+                    <div class="cert-name">GenAI Powered Data Analytics Job Simulation</div>
+                    <div class="cert-date">November 2025</div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-issuer">Self Learning</div>
+                    <div class="cert-name">Web Development (Online)</div>
+                    <div class="cert-date">Ongoing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's work together</h2>
+        <p class="contact-sub">I'm actively looking for my first opportunity as a frontend developer.<br />Whether it's
+            an internship or a fresher role — let's connect!</p>
+        <div class="contact-links">
+            <a class="contact-link" href="mailto:nehaawork2005@gmail.com">✉ nehaawork2005@gmail.com</a>
+            <a class="contact-link" href="https://github.com/NehaH-Dev" target="_blank">⌥ github.com/NehaH-Dev</a>
+            <a class="contact-link" href="https://linkedin.com/in/neha-halder-4475b3326" target="_blank">in LinkedIn</a>
+            <a class="contact-link" href="tel:+916295528303">✆ +91 6295528303</a>
+        </div>
+        <p class="contact-foot">© 2026 Neha Halder · Haringhata, West Bengal, India</p>
+    </section>
+
+</body>
+
+</html>
